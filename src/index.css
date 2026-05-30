@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root, [data-theme="dark"] {
+  --bg: 10 14 26;
+  --surface: 19 24 41;
+  --surfaceHi: 26 33 51;
+  --border: 31 41 55;
+  --borderHi: 46 59 82;
+  --text: 248 250 252;
+  --muted: 148 163 184;
+  --accent: 99 102 241;
+  --accentLight: 165 180 252;
+  --track: rgba(255,255,255,0.05);
+}
+[data-theme="light"] {
+  --bg: 244 246 251;
+  --surface: 255 255 255;
+  --surfaceHi: 255 255 255;
+  --border: 229 233 242;
+  --borderHi: 207 214 230;
+  --text: 15 23 42;
+  --muted: 100 116 139;
+  --accent: 99 102 241;
+  --accentLight: 99 102 241;
+  --track: rgba(15,23,42,0.07);
+}
+
+* { -webkit-font-smoothing: antialiased; }
+html, body, #root { margin: 0; height: 100%; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+  transition: background-color .3s ease, color .3s ease;
+}
+.font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(var(--borderHi)); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--muted)); background-clip: content-box; }
+
+[data-theme="light"] input[type="date"] { color-scheme: light !important; }
+
+[data-theme="light"] .hover\:bg-white\/5:hover,
+[data-theme="light"] .hover\:bg-white\/\[0\.04\]:hover,
+[data-theme="light"] .hover\:bg-white\/\[0\.02\]:hover,
+[data-theme="light"] .hover\:bg-white\/\[0\.06\]:hover,
+[data-theme="light"] .hover\:bg-white\/\[0\.08\]:hover,
+[data-theme="light"] .hover\:bg-white\/\[0\.1\]:hover {
+  background-color: rgba(15,23,42,0.05) !important;
+}
+[data-theme="light"] .bg-white\/\[0\.06\],
+[data-theme="light"] .bg-white\/\[0\.08\],
+[data-theme="light"] .bg-white\/\[0\.1\] {
+  background-color: rgba(15,23,42,0.04) !important;
+}
+[data-theme="light"] .bg-white\/5,
+[data-theme="light"] .bg-white\/10 {
+  background-color: rgba(15,23,42,0.05) !important;
+}
+[data-theme="light"] .bg-bg\/60,
+[data-theme="light"] .bg-bg\/50,
+[data-theme="light"] .bg-bg\/70 {
+  background-color: rgba(255,255,255,0.7) !important;
+}
